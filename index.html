@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大數據分析專題文件報告 | Big Data Analytics Report</title>
+  <meta name="description" content="大數據分析專題文件報告：涵蓋 5V 核心架構、資料前處理生命週期、互動式數據視覺化分析與跨產業實務案例。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">WEEK 13 · EX1</span>
+        <span class="brand-title">大數據分析專題文件報告</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="themeToggle" type="button" aria-label="切換深淺色主題">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">深色模式</span>
+        </button>
+        <button class="btn btn-primary" id="printBtn" type="button">
+          🖨️ 列印 / 另存 PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="報告章節目錄">
+      <div class="sidebar-card">
+        <p class="sidebar-heading">報告目錄</p>
+        <nav class="toc" id="tocNav">
+          <a href="#summary" class="toc-link active">00 · 執行摘要與關鍵指標</a>
+          <a href="#chapter1" class="toc-link">01 · 大數據理論與 5V 架構</a>
+          <a href="#chapter2" class="toc-link">02 · 資料前處理與 ETL 流程</a>
+          <a href="#chapter3" class="toc-link">03 · 數據視覺化與趨勢分析</a>
+          <a href="#chapter4" class="toc-link">04 · 跨產業實務案例研究</a>
+          <a href="#chapter5" class="toc-link">05 · 資料治理、挑戰與建議</a>
+        </nav>
+        <div class="meta-box">
+          <div><span>專案目錄</span><code>C:\proj\week13-1</code></div>
+          <div><span>報告主題</span><strong>大數據分析</strong></div>
+          <div><span>更新日期</span><strong>2026-12-04</strong></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero" id="summary">
+        <div class="hero-eyebrow">專題文件報告 · 複習與延伸實作</div>
+        <h1>大數據分析（Big Data Analytics）<br />架構、前處理流程與產業實務報告</h1>
+        <p class="hero-subtitle">
+          本報告系統性統整大數據的核心 5V 特徵、從原始資料清洗（Data Preprocessing）到商業決策的端到端分析架構，並結合互動式數據視覺化與航運、金融、製造、醫療等跨產業案例，作為資料分析實務與網頁報告發布之完整成果。
+        </p>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">2026 全球預估資料總量</span>
+            <strong class="kpi-value">221 ZB</strong>
+            <span class="kpi-delta positive">較 2020 年成長 +244%</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">非結構化資料占比</span>
+            <strong class="kpi-value">80.4%</strong>
+            <span class="kpi-delta">文字、影像、感測器串流</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">前處理對準確率提升</span>
+            <strong class="kpi-value">+28.6%</strong>
+            <span class="kpi-delta positive">去重、補值與格式標準化</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">數據驅動企業決策加速</span>
+            <strong class="kpi-value">5.2×</strong>
+            <span class="kpi-delta">即時儀表板與預測模型</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="report-section" id="chapter1">
+        <div class="section-header">
+          <span class="chapter-tag">CHAPTER 01</span>
+          <h2>大數據核心理論與 5V 特徵架構</h2>
+        </div>
+        <p>
+          大數據（Big Data）不僅代表資料容量的龐大，更強調在合理時間內擷取、管理、清洗與分析高異質性資料的能力。業界普遍以 <strong>5V 模型</strong> 作為評估大數據系統設計與治理成熟度的核心維度。點選下方特徵標籤可檢視各維度的技術重點與工具選型：
+        </p>
+
+        <div class="five-v-tabs" role="tablist" aria-label="大數據 5V 特徵切換">
+          <button class="v-tab active" data-v="volume" type="button">Volume 巨量性</button>
+          <button class="v-tab" data-v="velocity" type="button">Velocity 高速性</button>
+          <button class="v-tab" data-v="variety" type="button">Variety 多樣性</button>
+          <button class="v-tab" data-v="veracity" type="button">Veracity 真實性</button>
+          <button class="v-tab" data-v="value" type="button">Value 價值性</button>
+        </div>
+
+        <div class="v-detail-card" id="vDetailCard">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <section class="report-section" id="chapter2">
+        <div class="section-header">
+          <span class="chapter-tag">CHAPTER 02</span>
+          <h2>大數據生命週期與資料前處理（ETL / ELT）</h2>
+        </div>
+        <p>
+          在實務資料專案中，分析人員往往需要耗費 <strong>60% 至 80%</strong> 的時間進行資料清理與前處理（Data Preprocessing）。若缺乏嚴謹的前處理流程，後續統計與機器學習模型將面臨「垃圾進、垃圾出（Garbage In, Garbage Out）」的風險。
+        </p>
+
+        <div class="pipeline-grid">
+          <div class="pipeline-step">
+            <div class="step-num">01</div>
+            <h3>資料擷取 Ingestion</h3>
+            <p>整合關聯式資料庫、Excel 行政表單、API 串流與 IoT 設備日誌，建立原始資料著陸區（Landing Zone）。</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-num">02</div>
+            <h3>清理與標準化 Cleaning</h3>
+            <p>移除重複紀錄、統一日期與編碼格式、文字分欄拆解複合欄位，並處理缺失值（Missing Values）與離群值。</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-num">03</div>
+            <h3>轉換與整合 Transform</h3>
+            <p>執行欄位衍生計算、正規化（Normalization）、主鍵關聯與彙總運算，形成分析就緒資料集（Analysis-Ready）。</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-num">04</div>
+            <h3>建模與視覺化 Analytics</h3>
+            <p>透過分群、迴歸、時間序列預測與互動式儀表板呈現關鍵洞察，支持營運優化與管理決策。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>實務連結（延續上週資料前處理練習）：</strong>
+          以「航運行政資料前處理」為例，原始表單常存在日期格式混雜（如斜線與連字號並存）、船期與港口代碼在同一儲存格、重複登錄與缺漏運費等問題；經過排序篩選、移除重複、尋找取代、文字分欄與條件式格式標記後，資料可用率可由 64% 提升至 98% 以上。
+        </div>
+      </section>
+
+      <section class="report-section" id="chapter3">
+        <div class="section-header">
+          <span class="chapter-tag">CHAPTER 03</span>
+          <h2>互動式數據視覺化與量化分析</h2>
+        </div>
+        <p>
+          透過量化指標與圖表視覺化，可直觀掌握全球資料量成長軌跡以及資料品質治理對模型準確率的實際貢獻。
+        </p>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>全球資料量成長趨勢（2020–2026，單位：ZB）</h3>
+                <p class="chart-sub">點擊圖例可切換顯示「結構化資料」與「非結構化資料」</p>
+              </div>
+              <div class="chart-toggles">
+                <label class="toggle-chip">
+                  <input type="checkbox" id="toggleStructured" checked /> 結構化
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="toggleUnstructured" checked /> 非結構化
+                </label>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="growthChart" width="620" height="300" aria-label="全球資料量成長趨勢圖"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>資料前處理步驟對預測模型準確率之影響</h3>
+                <p class="chart-sub">基準原始資料準確率為 64.2%，逐階段清理後達 92.8%</p>
+              </div>
+            </div>
+            <div class="bar-list" id="preprocessingBars">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section" id="chapter4">
+        <div class="section-header">
+          <span class="chapter-tag">CHAPTER 04</span>
+          <h2>跨產業大數據實務案例矩陣</h2>
+        </div>
+        <p>
+          不同產業依據自身資料型態與業務痛點，發展出各具代表性的大數據分析場景。可使用下方搜尋框或產業類別篩選按鈕檢視詳細方案與量化成效：
+        </p>
+
+        <div class="filter-toolbar">
+          <div class="filter-pills" id="industryFilters">
+            <button class="pill active" data-industry="all" type="button">全部產業</button>
+            <button class="pill" data-industry="智慧航運" type="button">智慧航運</button>
+            <button class="pill" data-industry="金融科技" type="button">金融科技</button>
+            <button class="pill" data-industry="智慧製造" type="button">智慧製造</button>
+            <button class="pill" data-industry="醫療健康" type="button">醫療健康</button>
+            <button class="pill" data-industry="零售電商" type="button">零售電商</button>
+          </div>
+          <input
+            type="search"
+            id="caseSearch"
+            class="search-input"
+            placeholder="搜尋案例關鍵字（如：預測、風控、排程）..."
+            aria-label="搜尋實務案例"
+          />
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>產業領域</th>
+                <th>核心應用場景</th>
+                <th>主要資料來源</th>
+                <th>關鍵分析技術</th>
+                <th>量化營運效益</th>
+              </tr>
+            </thead>
+            <tbody id="caseTableBody">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="report-section" id="chapter5">
+        <div class="section-header">
+          <span class="chapter-tag">CHAPTER 05</span>
+          <h2>資料治理挑戰與實施建議</h2>
+        </div>
+        <div class="two-col">
+          <div class="info-panel">
+            <h3>關鍵挑戰與風險</h3>
+            <ul>
+              <li><strong>資料孤島（Data Silos）：</strong>跨部門系統格式不相容，難以形成單一可信事實來源（Single Source of Truth）。</li>
+              <li><strong>隱私與合規壓力：</strong>個資去識別化、GDPR 與資安稽核要求日益嚴格，權限控管需細粒度設計。</li>
+              <li><strong>算力與儲存成本：</strong>非結構化日誌無節制膨脹，缺乏冷熱資料分層（Tiering）將導致雲端費用失控。</li>
+            </ul>
+          </div>
+          <div class="info-panel accent">
+            <h3>階段性導入建議</h3>
+            <ul>
+              <li><strong>短期（1–3 個月）：</strong>建立標準化資料清洗規範與自動化檢核腳本，確保基礎報表正確性。</li>
+              <li><strong>中期（3–6 個月）：</strong>建置統一資料倉儲或 Lakehouse 架構，串接即時儀表板與預警機制。</li>
+              <li><strong>長期（6–12 個月）：</strong>導入預測型分析與 AI 輔助決策，並落實全生命週期資料血緣（Data Lineage）治理。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="report-footer">
+        <p>大數據分析專題文件報告 · 專案路徑 <code>C:\proj\week13-1</code> · 支援靜態網頁與 GitHub Pages 公開瀏覽</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
